@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Detail produk, Batikus</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script><script src="app.js"></script></head>
+<body class="font-sans text-tinta"><main id="v" class="-mt-[52px]"></main>
+<script>
+boot('katalog.html').then(()=>{
+ const p=gp(new URLSearchParams(location.search).get('id'))||P[0],via=sessionStorage.getItem('bk_land')==String((gp(new URLSearchParams(location.search).get('id'))||P[0]).id),sz=p.u.includes(',')?p.u.split(','):[p.u];
+ $('#v').innerHTML=`<div class="relative h-[70vh] min-h-[420px]">${pi(p,'absolute inset-0 w-full h-full object-cover'+(via?'':' hero-img'))}<div class="absolute inset-0 bg-gradient-to-t from-black/65 to-black/10"></div>
+ <div style="--d:${via?.2:.6}s" class="rise absolute inset-x-0 bottom-10 text-center text-white hero-t px-4"><p class="font-script text-4xl md:text-6xl">Batik ${p.t.toLowerCase()} dari ${p.d}</p><h1 class="font-serif font-black text-5xl md:text-8xl leading-none mt-1">${p.n}</h1></div></div>
+ <div style="--d:${via?.5:.9}s" class="rise max-w-6xl mx-auto px-6 pt-8"><a href="katalog.html" class="text-sm underline">Kembali ke katalog</a><div class="grid md:grid-cols-2 gap-10 mt-6"><div>
+ <p class="text-3xl font-serif font-semibold">${rp(p.h)}</p><p class="mt-4 max-w-md text-tinta/80">Motif ${p.m} dari ${p.d}, dikerjakan dengan teknik ${p.t.toLowerCase()}. Tiap lembar sedikit berbeda, itu tanda dibuat tangan.</p>
+ <dl class="grid grid-cols-2 gap-y-2 mt-6 max-w-md text-sm border-t border-soga/40 pt-4"><dt>Teknik</dt><dd>${p.t}</dd><dt>Daerah</dt><dd>${p.d}</dd><dt>Bahan</dt><dd>${p.b}</dd><dt>Stok</dt><dd>${p.s} tersedia</dd></dl></div>
+ <div><div class="flex gap-4 max-w-md"><label class="flex-1 text-sm">Ukuran<select id="sz" class="w-full border-2 border-soga/30 bg-white px-3 py-2.5 mt-1 outline-none focus:ring-2 focus:ring-tan">${sz.map(s=>`<option>${s}</option>`).join('')}</select></label>
+ <label class="flex-1 text-sm">Jumlah<input id="qt" type="number" min="1" max="${p.s}" value="1" class="w-full border-2 border-soga/30 bg-white px-3 py-2.5 mt-1 outline-none focus:ring-2 focus:ring-tan"></label></div>
+ <div class="flex gap-3 mt-6"><button id="add" class="btn f" ${p.s<1?'disabled':''}>${p.s<1?'Stok habis':'Tambah ke keranjang'}</button><button id="buy" class="btn o" ${p.s<1?'disabled':''}>Beli sekarang</button></div></div></div></div>`;
+ const put=()=>{const q=Math.max(1,Math.min(p.s,+$('#qt').value||1)),k=p.id+'-'+$('#sz').value;cart[k]=cart[k]||{id:p.id,sz:$('#sz').value,q:0};cart[k].q=Math.min(p.s,cart[k].q+q);saveCart()};
+ $('#add').onclick=()=>{put();toast(p.n+' masuk keranjang');setTimeout(()=>location.reload(),900)};
+ $('#buy').onclick=()=>{put();location.href='form-aksi.html'};
+ landIn(p);
+});
+</script></body></html>

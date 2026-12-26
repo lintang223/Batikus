@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lacak pesanan, Batikus</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script><script src="app.js"></script></head>
+<body class="font-sans text-tinta">
+<main class="max-w-3xl mx-auto px-6 pt-16">
+ <h1 class="font-serif font-semibold text-5xl text-tinta/80">Lacak pesanan</h1>
+ <p class="text-sm text-tinta/60 mt-1">Masukkan nomor pesanan untuk melihat apakah pesanan sudah dikonfirmasi, dikemas, atau dikirim.</p>
+ <form id="f" class="flex gap-3 mt-6"><input id="id" placeholder="Contoh: BTK-1004" class="flex-1 border-2 border-soga/30 bg-white px-3 py-2.5 outline-none focus:ring-2 focus:ring-tan"><button class="btn f">Cari</button></form>
+ <div id="res" class="mt-8"></div>
+ <section id="my" class="mt-12"></section>
+</main>
+<script>
+const STEPS=[['Pending','Pesanan diterima','Menunggu konfirmasi seller.'],['Disetujui','Dikonfirmasi seller','Pesanan disetujui dan siap diproses.'],['Dikemas','Sedang dikemas','Kain diperiksa dan dikemas.'],['Dikirim','Dalam pengiriman','Paket sudah diserahkan ke kurir.'],['Selesai','Selesai','Paket sudah diterima pembeli.']];
+let cur=new URLSearchParams(location.search).get('id')||'';
+function render(){
+ orders=S.g('bk_orders',orders);
+ const o=orders.find(x=>x.id.toLowerCase()==cur.trim().toLowerCase());
+ if(!cur)$('#res').innerHTML='';
+ else if(!o)$('#res').innerHTML='<p class="bg-white p-5 shadow text-red-700">Nomor pesanan tidak ditemukan. Periksa lagi penulisannya.</p>';
+ else{
+  const ix=STEPS.findIndex(s=>s[0]==o.st);
+  $('#res').innerHTML=`<div class="bg-white p-6 shadow"><div class="flex flex-wrap justify-between gap-2"><div><b class="font-serif text-2xl">${o.id}</b><p class="text-sm text-tinta/60">${o.t}, ${o.i}</p></div>${badge(o.st)}</div>
+  <dl class="grid grid-cols-2 gap-y-1 text-sm mt-4 border-t border-soga/20 pt-4"><dt>Penerima</dt><dd>${o.p}</dd><dt>Alamat</dt><dd>${o.a}</dd><dt>Kurir</dt><dd>${o.k}</dd><dt>No. resi</dt><dd>${o.resi||'Belum tersedia'}</dd><dt>Total</dt><dd class="font-semibold">${rp(o.tot)}</dd></dl>
+  ${o.st=='Ditolak'?'<p class="mt-5 bg-red-50 text-red-800 p-4 text-sm">Pesanan ini ditolak oleh seller. Silakan hubungi halo@batikus.id atau buat pesanan baru.</p>':
+  '<ol class="mt-6 border-l-2 border-soga/30 ml-2">'+STEPS.map((s,i)=>`<li style="--d:${i*.15}s" class="rise pl-6 pb-5 relative"><span class="absolute -left-[9px] top-0.5 w-4 h-4 border-2 ${i<=ix?'bg-soga border-soga':'bg-white border-soga/40'}"></span><b class="${i<=ix?'':'text-tinta/40'}">${s[1]}</b><p class="text-sm ${i<=ix?'text-tinta/70':'text-tinta/30'}">${s[2]}</p></li>`).join('')+'</ol>'}</div>`;
+ }
+ const my=S.g('bk_my',[]).map(id=>orders.find(o=>o.id==id)).filter(Boolean);
+ $('#my').innerHTML=my.length?`<h2 class="font-serif text-2xl">Pesanan dari browser ini</h2><div class="mt-3 space-y-2">${my.map(o=>`<button data-id="${o.id}" class="w-full flex justify-between items-center bg-white px-4 py-3 shadow text-left"><span><b>${o.id}</b> <span class="text-sm text-tinta/60">${o.i}</span></span>${badge(o.st)}</button>`).join('')}</div>`:'';
+ reveal();
+}
+boot('lacak.html').then(()=>{render();
+ $('#f').onsubmit=e=>{e.preventDefault();cur=$('#id').value;history.replaceState(0,'','?id='+encodeURIComponent(cur));render()};
+ $('#my').onclick=e=>{const b=e.target.closest('[data-id]');if(b){cur=b.dataset.id;$('#id').value=cur;render();scrollTo({top:0,behavior:'smooth'})}};
+ addEventListener('storage',render);$('#id').value=cur;
+});
+</script></body></html>

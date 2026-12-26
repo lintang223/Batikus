@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Katalog, Batikus</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script><script src="app.js"></script></head>
+<body class="font-sans text-tinta">
+<main class="max-w-6xl mx-auto px-6 pt-16">
+ <h1 class="font-serif font-semibold text-5xl text-tinta/80">Katalog</h1>
+ <p id="cnt" class="text-sm text-tinta/60 mt-1"></p>
+ <div class="mt-6 grid md:grid-cols-3 gap-4">
+  <input id="q" type="search" placeholder="Cari nama kain atau motif" class="md:col-span-1 w-full border-2 border-soga/30 bg-white px-3 py-2.5 outline-none focus:ring-2 focus:ring-tan">
+  <select id="fd" class="w-full border-2 border-soga/30 bg-white px-3 py-2.5 outline-none focus:ring-2 focus:ring-tan"><option>Semua daerah</option><option>Solo</option><option>Yogyakarta</option><option>Cirebon</option><option>Pekalongan</option></select>
+  <select id="so" class="w-full border-2 border-soga/30 bg-white px-3 py-2.5 outline-none focus:ring-2 focus:ring-tan"><option value="">Urutkan</option><option value="a">Harga terendah</option><option value="b">Harga tertinggi</option></select>
+ </div>
+ <div id="chips" class="flex flex-wrap gap-2 mt-4"></div>
+ <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8"></div>
+ <p id="empty" class="hidden text-center py-16 text-tinta/70">Belum ada kain yang cocok. Coba ubah kata kunci atau filter.</p>
+ <nav id="pg" class="flex justify-center gap-2 mt-10" aria-label="Halaman"></nav>
+</main>
+<script>
+let tk='Semua',pg=1,an=true;const PER=8;
+function view(){
+ const q=$('#q').value.toLowerCase(),d=$('#fd').value,so=$('#so').value;
+ let f=P.filter(p=>(tk=='Semua'||p.t==tk)&&(d=='Semua daerah'||p.d==d)&&(p.n+' '+p.m).toLowerCase().includes(q));
+ if(so)f.sort((a,b)=>so=='a'?a.h-b.h:b.h-a.h);
+ const pages=Math.max(1,Math.ceil(f.length/PER));pg=Math.min(pg,pages);
+ $('#cnt').textContent='Menampilkan '+f.length+' dari '+P.length+' kain';
+ $('#chips').innerHTML=['Semua','Tulis','Cap','Kombinasi'].map(t=>`<button data-t="${t}" class="px-4 py-1.5 text-sm border ${t==tk?'bg-soga text-mori border-soga':'bg-white border-soga/40 hover:bg-soga/10'}">${t=='Semua'?'Semua teknik':'Batik '+t}</button>`).join('');
+ $('#grid').innerHTML=f.slice((pg-1)*PER,pg*PER).map((p,i)=>`<article style="--d:${an?(i%4)*.08:0}s" class="bg-white p-2 shadow group ${an?'rise':''}"><button data-id="${p.id}" class="block text-left w-full"><div class="relative">${pi(p,'w-full object-cover','aspect-ratio:4/5')}<span class="absolute top-2 left-2 bg-mori text-soga text-xs font-semibold px-2 py-0.5">${p.t}</span>${p.s<=5?'<span class="absolute top-2 right-2 bg-soga text-mori text-xs px-2 py-0.5">Stok '+p.s+'</span>':''}</div>
+  <div class="p-2 pt-3"><h3 class="font-serif text-lg leading-tight">${p.n}</h3><p class="text-xs text-tinta/60">${p.d}, ${p.b}</p><p class="font-semibold mt-1">${rp(p.h)}</p><span class="inline-block mt-3 text-sm underline">Lihat detail</span></div></button></article>`).join('');
+ $('#empty').classList.toggle('hidden',f.length>0);an=false;
+ const b=(l,n,on,dis)=>`<button data-p="${n}" ${dis?'disabled':''} class="min-w-10 px-3 py-2 text-sm border ${on?'bg-soga text-mori border-soga':'bg-white border-soga/40'} ${dis?'opacity-40':'hover:bg-soga/10'}">${l}</button>`;
+ $('#pg').innerHTML=pages>1||f.length?b('Sebelumnya',pg-1,0,pg==1)+Array.from({length:pages},(_,i)=>b(i+1,i+1,i+1==pg)).join('')+b('Berikutnya',pg+1,0,pg==pages):'';
+}
+boot('katalog.html').then(()=>{view();
+ $('#q').oninput=$('#fd').onchange=$('#so').onchange=()=>{pg=1;view()};
+ $('#chips').onclick=e=>{const t=e.target.closest('[data-t]');if(t){tk=t.dataset.t;pg=1;view()}};
+ $('#pg').onclick=e=>{const b=e.target.closest('[data-p]');if(b&&!b.disabled){pg=+b.dataset.p;an=true;view();scrollTo({top:0,behavior:'smooth'})}};
+ $('#grid').onclick=e=>{const b=e.target.closest('[data-id]');if(b)warpTo(gp(b.dataset.id),b)};
+});
+</script></body></html>

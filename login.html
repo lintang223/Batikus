@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Masuk seller, Batikus</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script><script src="app.js"></script></head>
+<body class="font-sans text-tinta">
+<div class="min-h-screen grid lg:grid-cols-2">
+ <section class="relative hidden lg:flex items-end bg-soga text-white overflow-hidden">
+  <img id="hero" data-hero class="absolute inset-0 w-full h-full object-cover" alt=""><div class="absolute inset-0 bg-gradient-to-t from-black/70 to-black/20"></div>
+  <div data-rise style="--d:.6s" class="relative p-12 hero-t"><p class="font-script text-5xl">Portal pengelola</p><h1 class="font-serif font-black text-6xl leading-none mt-1">Batikus</h1><p class="mt-4 max-w-sm">Pantau omzet, stok kain, dan status pengiriman pesanan dalam satu tempat.</p></div>
+ </section>
+ <section class="flex items-center justify-center p-6">
+  <form id="f" data-rise style="--d:.3s" class="w-full max-w-sm bg-white p-8 shadow-lg" novalidate>
+   <a href="index.html" class="text-sm underline">Kembali ke toko</a>
+   <h2 class="font-serif font-semibold text-3xl text-tinta/80 mt-6">Masuk seller</h2><p class="text-sm text-tinta/60 mt-1 mb-6">Dashboard hanya untuk pemilik toko.</p>
+   <label for="lu" class="text-sm font-medium">Username</label><input id="lu" autocomplete="username" class="w-full border-2 border-soga/30 bg-white px-3 py-2.5 mt-1 mb-4 outline-none focus:ring-2 focus:ring-tan">
+   <label for="lp" class="text-sm font-medium">Password</label><input id="lp" type="password" autocomplete="current-password" class="w-full border-2 border-soga/30 bg-white px-3 py-2.5 mt-1 outline-none focus:ring-2 focus:ring-tan">
+   <p id="le" class="text-sm text-red-700 font-medium mt-3 min-h-5"></p>
+   <button class="btn f w-full mt-2">Masuk</button>
+   <p class="text-xs text-tinta/50 mt-5">Akun demo: seller / batikus123. Ini simulasi di sisi tampilan saja.</p>
+  </form>
+ </section>
+</div>
+<script>
+if(authed)location.replace('dashboard.html');
+boot('login.html',true).then(()=>{
+ $('#hero').src=HERO.src;
+ $('#f').onsubmit=e=>{e.preventDefault();
+  if($('#lu').value.trim()=='seller'&&$('#lp').value=='batikus123'){sessionStorage.setItem('bk_auth','1');location.href='dashboard.html'}
+  else{$('#le').textContent='Username atau password salah.';$('#lp').className=$('#lp').className.replace('border-soga/30','border-red-600')}};
+});
+</script></body></html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Batikus, Batik Tulis, Cap, dan Kombinasi</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script><script src="app.js"></script>
+<style>.stage{perspective:2000px;height:540px;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none}
+.cyl{position:relative;margin:30px auto 0;width:230px;height:400px;transform-style:preserve-3d}
+.cy{position:absolute;inset:0;backface-visibility:hidden;background:#fff;padding:7px;box-shadow:0 8px 24px rgba(43,29,18,.25)}</style></head>
+<body class="font-sans text-tinta">
+<main>
+<section data-rv="1" class="relative h-[560px] md:h-[640px] -mt-[52px] bg-soga">
+ <img id="hero" data-hero class="absolute inset-0 w-full h-full object-cover" alt="">
+ <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-black/25 to-black/55"></div>
+ <div class="relative z-10 text-center text-white hero-t pt-32 md:pt-36 px-4">
+  <p data-rise style="--d:.4s" class="font-script text-5xl md:text-7xl">Kain batik dari</p>
+  <h1 data-rise style="--d:.6s" class="font-serif font-black text-6xl md:text-[110px] leading-none -mt-1 md:-mt-3">NUSANTARA</h1>
+  <p data-rise style="--d:.8s" class="font-serif italic text-lg md:text-2xl mt-3">tulis, cap, dan kombinasi, langsung dari pengrajin</p>
+  <div data-rise style="--d:1s" class="mt-8 flex flex-wrap justify-center gap-3"><a href="katalog.html" class="btn t">Lihat katalog</a><a href="lacak.html" class="btn w">Lacak pesanan</a></div>
+ </div>
+</section>
+
+<section class="max-w-6xl mx-auto px-6 py-16">
+ <h2 class="font-serif font-semibold text-4xl text-tinta/80 text-center">Kenapa Batikus</h2>
+ <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 mt-10 text-center">
+  <div class="bg-white p-6 shadow"><p class="font-serif text-4xl text-soga">12</p><b class="block mt-1">Motif klasik</b><p class="text-sm text-tinta/60 mt-1">Kawung, parang, mega mendung, truntum.</p></div>
+  <div class="bg-white p-6 shadow"><p class="font-serif text-4xl text-soga">4</p><b class="block mt-1">Kota pengrajin</b><p class="text-sm text-tinta/60 mt-1">Solo, Yogyakarta, Cirebon, Pekalongan.</p></div>
+  <div class="bg-white p-6 shadow"><p class="font-serif text-4xl text-soga">1.200+</p><b class="block mt-1">Kain terkirim</b><p class="text-sm text-tinta/60 mt-1">Ke seluruh Indonesia lewat 3 kurir.</p></div>
+  <div class="bg-white p-6 shadow"><p class="font-serif text-4xl text-soga">4,9</p><b class="block mt-1">Rating pembeli</b><p class="text-sm text-tinta/60 mt-1">Status pesanan bisa dilacak kapan saja.</p></div>
+ </div>
+</section>
+
+<section class="max-w-6xl mx-auto px-6"><h2 class="font-serif font-semibold text-4xl text-tinta/80">Koleksi pilihan</h2><p class="text-sm mt-1 text-tinta/60">Geser atau seret silinder, klik kain di depan untuk masuk.</p></section>
+<div class="stage" id="stage"><div class="cyl" id="ring"></div></div>
+<div class="flex justify-center gap-4 pb-6"><button class="btn o" onclick="vel=-.06">Sebelumnya</button><button class="btn o" onclick="vel=.06">Berikutnya</button></div>
+
+<section class="max-w-6xl mx-auto px-6 pt-10">
+ <h2 class="font-serif font-semibold text-4xl text-tinta/80 text-center">Kata pembeli</h2>
+ <div class="grid md:grid-cols-3 gap-6 mt-8">
+  <figure class="bg-white p-6 shadow"><blockquote class="text-sm leading-relaxed">Kainnya halus dan warnanya persis seperti di foto. Resi langsung bisa saya lacak.</blockquote><figcaption class="mt-4 text-sm font-semibold">Rani A., Bandung</figcaption></figure>
+  <figure class="bg-white p-6 shadow"><blockquote class="text-sm leading-relaxed">Batik tulisnya rapi, canting terlihat jelas. Dikemas aman sampai tujuan.</blockquote><figcaption class="mt-4 text-sm font-semibold">Dimas P., Solo</figcaption></figure>
+  <figure class="bg-white p-6 shadow"><blockquote class="text-sm leading-relaxed">Pesan kemeja untuk seragam kantor, seller responsif dan stoknya jelas.</blockquote><figcaption class="mt-4 text-sm font-semibold">Sekar W., Cirebon</figcaption></figure>
+ </div>
+ <p class="text-center text-xs text-tinta/50 mt-10">Mitra pengrajin dan kurir</p>
+ <div class="flex flex-wrap justify-center gap-x-10 gap-y-2 mt-3 font-serif text-xl text-soga/80"><span>Laweyan Solo</span><span>Trusmi Cirebon</span><span>Kauman Pekalongan</span><span>JNE</span><span>J&amp;T</span><span>SiCepat</span></div>
+</section>
+</main>
+<script>
+let L=[],N=1,step=360,R=500,cards=[],pos=-2,vel=0,drag=false,lx=0,moved=0;
+boot('index.html').then(()=>{
+ $('#hero').src=HERO.src;L=P.slice(0,8);
+ const k=Math.ceil(18/L.length);N=L.length*k;step=360/N;R=Math.round(131/Math.tan(Math.PI/N));
+ $('#ring').innerHTML=Array.from({length:N},(_,i)=>{const p=L[i%L.length];
+  return `<div class="cy" data-i="${i}" style="transform:rotateY(${i*step}deg) translateZ(${R}px)">${pi(p,'w-full object-cover pointer-events-none','aspect-ratio:4/5')}<div class="pt-3 pb-1 px-1"><b class="font-serif text-lg block leading-tight">${p.n}</b><span class="text-xs text-tinta/60">Batik ${p.t}, ${p.d}</span><br><b class="text-sm">${rp(p.h)}</b></div></div>`}).join('');
+ cards=[...$('#ring').children];if(matchMedia('(prefers-reduced-motion: reduce)').matches)pos=0;else new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){vel=.12;o.disconnect()}},{threshold:.3}).observe($('#stage'));(function tick(){
+  if(!drag){if(Math.abs(vel)>.004){pos+=vel;vel*=.94}else{vel=0;pos+=(Math.round(pos)-pos)*.1}}
+  $('#ring').style.transform=`translateZ(-${R}px) rotateY(${-pos*step}deg)`;
+  for(let i=0;i<N;i++){const d=((i-pos)%N+N+N/2)%N-N/2;cards[i].style.opacity=Math.max(0,1-Math.abs(d)/4.2)}
+  requestAnimationFrame(tick)})();
+});
+const st=$('#stage');
+st.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;moved=0});
+addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lx;lx=e.clientX;moved+=Math.abs(dx);pos-=dx/170;vel=-dx/170});
+addEventListener('pointerup',()=>drag=false);
+st.addEventListener('click',e=>{if(moved>6)return;const c=e.target.closest('.cy');if(!c)return;const i=+c.dataset.i,d=((i-pos)%N+N+N/2)%N-N/2;
+ if(Math.abs(d)<.6)warpTo(L[i%L.length],c);else vel=d*.06});
+addEventListener('keydown',e=>{if(e.key=='ArrowRight')vel=.06;if(e.key=='ArrowLeft')vel=-.06});
+</script></body></html>
